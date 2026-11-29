@@ -1,0 +1,1561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Noor Premium — Royal Islamic Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-deep: #030b09;
+      --bg-surface: #071713;
+      --bg-card: rgba(12, 33, 27, 0.72);
+      --bg-card-solid: #0c211b;
+      --emerald: #10b981;
+      --emerald-bright: #34d399;
+      --emerald-glow: rgba(16, 185, 129, 0.28);
+      --gold: #e5b84b;
+      --gold-light: #fde68a;
+      --gold-soft: rgba(229, 184, 75, 0.14);
+      --text-main: #f4f8f6;
+      --text-muted: #8ca89f;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-gold: rgba(229, 184, 75, 0.28);
+      --danger: #f87171;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      min-height: 100vh;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Ambient Luxury Background & Subtle Islamic Geometric Lattice */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(circle at 85% 8%, rgba(16, 185, 129, 0.18) 0%, transparent 45%),
+        radial-gradient(circle at 12% 85%, rgba(229, 184, 75, 0.11) 0%, transparent 45%),
+        radial-gradient(circle at 50% 45%, #061813 0%, var(--bg-deep) 80%);
+      z-index: -2;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      opacity: 0.045;
+      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23e5b84b' stroke-width='1'%3E%3Cpath d='M30 0L60 30L30 60L0 30Z'/%3E%3Ccircle cx='30' cy='30' r='12'/%3E%3Cpath d='M30 6L54 30L30 54L6 30Z'/%3E%3C/g%3E%3C/svg%3E");
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .app-container {
+      max-width: 460px;
+      margin: 0 auto;
+      min-height: 100vh;
+      position: relative;
+      padding-bottom: 100px;
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    .animate-in {
+      animation: fadeUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* ================= GATE / LOGIN SCREEN ================= */
+    #gateScreen {
+      min-height: 100vh;
+      padding: 28px 20px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .crest-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .emblem-ring {
+      width: 78px;
+      height: 78px;
+      border-radius: 26px;
+      background: linear-gradient(145deg, rgba(229, 184, 75, 0.18), rgba(16, 185, 129, 0.12));
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), inset 0 1px 1px rgba(255, 255, 255, 0.15);
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: linear-gradient(90deg, rgba(229, 184, 75, 0.14), rgba(16, 185, 129, 0.14));
+      border: 1px solid var(--border-gold);
+      color: var(--gold-light);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    .arabic-title {
+      font-family: 'Amiri', serif;
+      font-size: 30px;
+      background: linear-gradient(180deg, #fff8dc 0%, var(--gold) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      line-height: 1.35;
+      margin-bottom: 4px;
+    }
+
+    .hero-title {
+      font-size: 29px;
+      font-weight: 800;
+      letter-spacing: -0.5px;
+      margin-bottom: 8px;
+    }
+
+    .hero-sub {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      line-height: 1.6;
+      max-width: 340px;
+    }
+
+    /* Glass Card */
+    .glass-card {
+      background: linear-gradient(165deg, rgba(17, 44, 36, 0.85), rgba(7, 21, 17, 0.92));
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid var(--border);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.6;
+    }
+
+    /* Intro Features Pills */
+    .feature-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-bottom: 20px;
+    }
+
+    .feature-chip {
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+      font-size: 11.5px;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    .feature-chip span {
+      display: block;
+      font-size: 18px;
+      margin-bottom: 4px;
+    }
+
+    /* Form Header & Inputs */
+    .form-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .step-badge {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .input-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .input-icon {
+      position: absolute;
+      left: 14px;
+      color: var(--text-muted);
+      display: flex;
+      pointer-events: none;
+      transition: 0.2s;
+    }
+
+    input, select {
+      width: 100%;
+      background: rgba(3, 11, 9, 0.7);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      color: var(--text-main);
+      padding: 13px 14px 13px 42px;
+      border-radius: 14px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: all 0.25s ease;
+    }
+
+    select {
+      padding-left: 12px;
+    }
+
+    input::placeholder {
+      color: rgba(140, 168, 159, 0.5);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--emerald);
+      background: rgba(5, 19, 15, 0.95);
+      box-shadow: 0 0 0 3px var(--emerald-glow);
+    }
+
+    .input-wrap:focus-within .input-icon {
+      color: var(--emerald-bright);
+    }
+
+    .key-input {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      border-color: rgba(229, 184, 75, 0.25);
+    }
+
+    .key-input:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(229, 184, 75, 0.18);
+    }
+
+    .btn-primary {
+      width: 100%;
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      padding: 15px 18px;
+      border-radius: 16px;
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      box-shadow: 0 12px 28px rgba(16, 185, 129, 0.32);
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary:hover {
+      filter: brightness(1.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.75;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #e5b84b 0%, #b78922 100%);
+      color: #061410;
+      box-shadow: 0 12px 28px rgba(229, 184, 75, 0.25);
+    }
+
+    .spinner {
+      width: 17px;
+      height: 17px;
+      border: 2.5px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.75s linear infinite;
+    }
+
+    .security-note {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      margin-top: 16px;
+      font-size: 11.5px;
+      color: var(--text-muted);
+    }
+
+    .status-msg {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      font-size: 12.5px;
+      display: none;
+      line-height: 1.5;
+      animation: fadeUp 0.25s ease;
+    }
+
+    .status-msg.error {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      background: rgba(248, 113, 113, 0.12);
+      border: 1px solid rgba(248, 113, 113, 0.35);
+      color: #fecaca;
+    }
+
+    .status-msg.success {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(16, 185, 129, 0.15);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #a7f3d0;
+    }
+
+    /* ================= MAIN APP ================= */
+    #mainApp {
+      display: none;
+      padding: 18px 16px 24px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+      background: rgba(12, 33, 27, 0.55);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 20px;
+    }
+
+    .user-profile {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 0;
+    }
+
+    .avatar-circle {
+      width: 40px;
+      height: 40px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--gold), #a17415);
+      color: #05130f;
+      font-weight: 800;
+      font-size: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(229, 184, 75, 0.25);
+    }
+
+    .user-greet {
+      min-width: 0;
+    }
+
+    .user-greet small {
+      color: var(--text-muted);
+      font-size: 11px;
+      display: block;
+    }
+
+    .user-greet h2 {
+      font-size: 15.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-shrink: 0;
+    }
+
+    .school-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      background: rgba(16, 185, 129, 0.12);
+      border: 1px solid rgba(16, 185, 129, 0.28);
+      color: var(--emerald-bright);
+      padding: 6px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 600;
+      max-width: 120px;
+    }
+
+    .school-pill span {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      width: 34px;
+      height: 34px;
+      border-radius: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .icon-btn:hover {
+      color: #fca5a5;
+      border-color: rgba(248, 113, 113, 0.35);
+      background: rgba(248, 113, 113, 0.1);
+    }
+
+    .notice-banner {
+      background: linear-gradient(120deg, rgba(229, 184, 75, 0.16), rgba(16, 185, 129, 0.1));
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 16px;
+      font-size: 12.5px;
+      color: var(--gold-light);
+      display: none;
+      line-height: 1.5;
+    }
+
+    /* Hero Waqt Card */
+    .hero-waqt-card {
+      background: linear-gradient(145deg, #133b30 0%, #081c16 100%);
+      border: 1px solid rgba(16, 185, 129, 0.32);
+      border-radius: 26px;
+      padding: 22px 20px;
+      margin-bottom: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .hero-waqt-card::after {
+      content: "☪";
+      position: absolute;
+      right: 18px;
+      top: 10px;
+      font-size: 68px;
+      color: var(--gold);
+      opacity: 0.08;
+      pointer-events: none;
+    }
+
+    .waqt-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 6px;
+    }
+
+    .next-waqt-label {
+      font-size: 11px;
+      color: var(--emerald-bright);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hijri-pill {
+      font-size: 11px;
+      color: var(--gold-light);
+      background: var(--gold-soft);
+      border: 1px solid var(--border-gold);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .next-waqt-name {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 4px 0 10px;
+      color: #fff;
+      letter-spacing: -0.3px;
+    }
+
+    .countdown-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(3, 11, 9, 0.55);
+      border: 1px solid rgba(229, 184, 75, 0.25);
+      padding: 9px 16px;
+      border-radius: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 19px;
+      font-weight: 700;
+      color: var(--gold-light);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.08);
+      border-radius: 99px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 40%;
+      background: linear-gradient(90deg, var(--emerald), var(--gold));
+      border-radius: 99px;
+      transition: width 0.8s ease;
+    }
+
+    .city-row {
+      margin-top: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .section-title {
+      font-size: 15px;
+      font-weight: 700;
+      margin: 14px 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .prayer-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .prayer-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--bg-card);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      padding: 14px 16px;
+      border-radius: 18px;
+      transition: 0.25s ease;
+    }
+
+    .prayer-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .prayer-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 17px;
+    }
+
+    .prayer-item.active-waqt {
+      border-color: var(--border-gold);
+      background: linear-gradient(90deg, rgba(229, 184, 75, 0.14), rgba(12, 33, 27, 0.85));
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+    }
+
+    .prayer-item.active-waqt .prayer-icon {
+      background: rgba(229, 184, 75, 0.2);
+    }
+
+    .prayer-name {
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .up-next-tag {
+      display: none;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--gold-light);
+      background: rgba(229, 184, 75, 0.18);
+      padding: 2px 7px;
+      border-radius: 99px;
+      margin-left: 8px;
+      text-transform: uppercase;
+    }
+
+    .prayer-item.active-waqt .up-next-tag {
+      display: inline-block;
+    }
+
+    .prayer-time {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--emerald-bright);
+    }
+
+    /* Clock Tab */
+    .big-clock-card {
+      text-align: center;
+      padding: 28px 18px;
+      background: linear-gradient(160deg, rgba(18, 52, 43, 0.9), rgba(7, 20, 17, 0.95));
+      border: 1px solid var(--border);
+      border-radius: 28px;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .clock-ring-wrap {
+      position: relative;
+      width: 210px;
+      height: 210px;
+      margin: 0 auto 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .clock-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      transform: rotate(-90deg);
+    }
+
+    .clock-ring-bg {
+      fill: none;
+      stroke: rgba(255, 255, 255, 0.06);
+      stroke-width: 5;
+    }
+
+    .clock-ring-progress {
+      fill: none;
+      stroke: url(#goldEmeraldGrad);
+      stroke-width: 5;
+      stroke-linecap: round;
+      stroke-dasharray: 578;
+      stroke-dashoffset: 578;
+      transition: stroke-dashoffset 0.5s linear;
+    }
+
+    .digital-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 31px;
+      font-weight: 700;
+      color: #fff;
+      font-variant-numeric: tabular-nums;
+      z-index: 2;
+    }
+
+    .ampm-tag {
+      font-size: 12px;
+      color: var(--gold-light);
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      margin-top: 2px;
+      z-index: 2;
+    }
+
+    .date-sub {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .hijri-sub {
+      color: var(--gold-light);
+      font-size: 13px;
+      font-weight: 600;
+      margin-top: 4px;
+    }
+
+    .mini-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .mini-stat {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 16px;
+    }
+
+    .mini-stat small {
+      color: var(--text-muted);
+      font-size: 11.5px;
+      display: block;
+      font-weight: 600;
+    }
+
+    .mini-stat strong {
+      font-size: 16px;
+      color: var(--gold-light);
+      margin-top: 6px;
+      display: block;
+    }
+
+    /* Calendar Tab */
+    .cal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 8px 13px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+    }
+
+    .cal-day-name {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding: 6px 0;
+      font-weight: 700;
+      text-transform: uppercase;
+    }
+
+    .cal-cell {
+      padding: 10px 4px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cal-cell.today {
+      background: linear-gradient(135deg, var(--emerald), #059669);
+      color: #fff;
+      border-color: var(--emerald-bright);
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.4);
+    }
+
+    .cal-cell.friday {
+      color: var(--gold-light);
+      border-color: rgba(229, 184, 75, 0.25);
+      background: rgba(229, 184, 75, 0.07);
+    }
+
+    .tab-panel {
+      display: none;
+    }
+
+    .tab-panel.active {
+      display: block;
+      animation: fadeUp 0.3s ease;
+    }
+
+    /* Floating Pill Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 432px;
+      background: rgba(8, 24, 20, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 22px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      padding: 6px;
+      gap: 4px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.55);
+      z-index: 50;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      padding: 9px 6px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn span.icon {
+      font-size: 18px;
+    }
+
+    .nav-btn.active {
+      color: var(--gold-light);
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.2), rgba(229, 184, 75, 0.12));
+      border: 1px solid rgba(229, 184, 75, 0.2);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-container">
+    <!-- STEP 1: PREMIUM ONBOARDING & VERIFICATION GATE -->
+    <div id="gateScreen">
+      <div class="crest-wrap animate-in">
+        <div class="emblem-ring">
+          <!-- Crescent & Star SVG Emblem -->
+          <svg width="38" height="38" viewBox="0 0 24 24" fill="none">
+            <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" fill="url(#emblemGrad)" stroke="#fde68a" stroke-width="1.2"/>
+            <path d="M17.5 4.5L18.2 6.3L20 7L18.2 7.7L17.5 9.5L16.8 7.7L15 7L16.8 6.3L17.5 4.5Z" fill="#fde68a"/>
+            <defs>
+              <linearGradient id="emblemGrad" x1="3" y1="3" x2="21" y2="21" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#fde68a"/>
+                <stop offset="1" stop-color="#10b981"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+
+        <div class="brand-badge">✦ ROYAL EDITION • ISLAMIC COMPANION</div>
+        <div class="arabic-title">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+        <h1 class="hero-title">Noor Premium</h1>
+        <p class="hero-sub">
+          Your refined daily companion for accurate prayer timings, live horology, and Hijri calendar.
+        </p>
+      </div>
+
+      <!-- Intro Card -->
+      <div id="introBox" class="glass-card animate-in">
+        <div class="feature-row">
+          <div class="feature-chip"><span>🕌</span>Prayer Alert</div>
+          <div class="feature-chip"><span>⏱️</span>Live Clock</div>
+          <div class="feature-chip"><span>🌙</span>Hijri Date</div>
+        </div>
+        <p style="color:var(--text-muted); font-size:13px; text-align:center; margin-bottom:18px; line-height:1.6;">
+          Exclusive access for verified members. Tap below to validate your identity &amp; Access Key.
+        </p>
+        <button class="btn-primary btn-gold" onclick="openVerifyForm()">
+          <span>Get Started</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+        </button>
+        <div class="security-note">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#10b981" stroke-width="2.2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+          <span>Secured by Firebase Key Binding</span>
+        </div>
+      </div>
+
+      <!-- Verification Login Card -->
+      <div id="verifyBox" class="glass-card" style="display:none;">
+        <div class="form-header">
+          <button class="back-btn" onclick="backToIntro()" title="Go Back">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+          </button>
+          <h3 style="font-size:16px; font-weight:700;">Member Verification</h3>
+          <span class="step-badge">Key Auth</span>
+        </div>
+
+        <div class="form-group">
+          <label for="userName">Full Name *</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </span>
+            <input type="text" id="userName" placeholder="e.g., Rakib Hasan" autocomplete="name" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userSchool">School / Institution *</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            </span>
+            <input type="text" id="userSchool" placeholder="e.g., Sreemangal Govt. High School" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="userIdentity">Identity (Phone, Roll No., or ID) *</label>
+          <div class="input-wrap">
+            <span class="input-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M15 8h2"/><path d="M15 12h2"/><path d="M7 16h10"/></svg>
+            </span>
+            <input type="text" id="userIdentity" placeholder="e.g., Roll 12 or +88017xxxxxxxx" />
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom: 18px;">
+          <label for="accessKeyInput">Admin Access Key *</label>
+          <div class="input-wrap">
+            <span class="input-icon" style="color:var(--gold);">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+            </span>
+            <input type="text" id="accessKeyInput" class="key-input" placeholder="NOOR-XXXX-XXXX" />
+          </div>
+        </div>
+
+        <button class="btn-primary" id="verifyBtn" onclick="verifyAndEnter()">
+          <span>Verify &amp; Enter App</span>
+        </button>
+
+        <div id="gateStatus" class="status-msg"></div>
+
+        <div class="security-note">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          <span>One key binds securely to one identity</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- STEP 2: MAIN APP -->
+    <div id="mainApp">
+      <div class="top-bar">
+        <div class="user-profile">
+          <div class="avatar-circle" id="userAvatar">M</div>
+          <div class="user-greet">
+            <small>Assalamu Alaikum,</small>
+            <h2 id="displayUserName">Member</h2>
+          </div>
+        </div>
+        <div class="top-actions">
+          <div class="school-pill">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="#34d399"><path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <span id="displaySchoolName">School</span>
+          </div>
+          <button class="icon-btn" onclick="logoutUser()" title="Sign Out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div id="adminNoticeBanner" class="notice-banner"></div>
+
+      <!-- TAB 1: PRAYER TIMES -->
+      <div id="tab-prayer" class="tab-panel active">
+        <div class="hero-waqt-card">
+          <div class="waqt-top-row">
+            <div class="next-waqt-label">Next Prayer Countdown</div>
+            <div class="hijri-pill" id="hijriBadge">--</div>
+          </div>
+          <div class="next-waqt-name" id="nextWaqtName">Loading...</div>
+          <div class="countdown-box" id="waqtCountdown">00:00:00</div>
+
+          <div class="progress-track">
+            <div class="progress-fill" id="waqtProgress"></div>
+          </div>
+
+          <div class="city-row">
+            <small style="color:var(--text-muted); font-size:12px;">📍 Location Adjustment</small>
+            <select id="citySelect" onchange="changeCity()" style="width:auto; padding:6px 10px; font-size:12px; border-radius:10px;">
+              <option value="Sylhet" selected>Sylhet / Sreemangal</option>
+              <option value="Dhaka">Dhaka</option>
+              <option value="Chattogram">Chattogram</option>
+              <option value="Rajshahi">Rajshahi</option>
+              <option value="Khulna">Khulna</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="section-title">
+          <span>Today's Prayer Schedule</span>
+          <small style="color:var(--text-muted); font-weight:500;" id="todayDateText"></small>
+        </div>
+        <div class="prayer-list" id="prayerList"></div>
+      </div>
+
+      <!-- TAB 2: DEDICATED CLOCK -->
+      <div id="tab-clock" class="tab-panel">
+        <div class="big-clock-card">
+          <div style="color:var(--emerald-bright); font-size:11px; font-weight:700; letter-spacing:1.4px; margin-bottom:14px;">PRECISION TIMEPIECE</div>
+
+          <div class="clock-ring-wrap">
+            <svg class="clock-svg" viewBox="0 0 200 200">
+              <defs>
+                <linearGradient id="goldEmeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#e5b84b"/>
+                  <stop offset="100%" stop-color="#10b981"/>
+                </linearGradient>
+              </defs>
+              <circle class="clock-ring-bg" cx="100" cy="100" r="92"/>
+              <circle class="clock-ring-progress" id="secondsRing" cx="100" cy="100" r="92"/>
+            </svg>
+            <div class="digital-clock" id="liveClock">00:00:00</div>
+            <div class="ampm-tag" id="liveAmPm">AM</div>
+          </div>
+
+          <div class="date-sub" id="fullGregorianDate"></div>
+          <div class="hijri-sub" id="fullHijriDate"></div>
+        </div>
+
+        <div class="mini-grid">
+          <div class="mini-stat">
+            <small>🌙 Sehri Ends</small>
+            <strong id="sehriTime">--:--</strong>
+          </div>
+          <div class="mini-stat">
+            <small>🌅 Iftar Time</small>
+            <strong id="iftarTime">--:--</strong>
+          </div>
+          <div class="mini-stat">
+            <small>🕌 Upcoming Prayer</small>
+            <strong id="currentWaqtStat">--</strong>
+          </div>
+          <div class="mini-stat">
+            <small>🔑 Verified Key</small>
+            <strong id="activeKeyStat" style="font-size:13px; font-family:'JetBrains Mono', monospace; color:var(--emerald-bright);">--</strong>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 3: CALENDAR -->
+      <div id="tab-calendar" class="tab-panel">
+        <div class="glass-card" style="padding:18px;">
+          <div class="cal-header">
+            <button class="btn-secondary" onclick="shiftMonth(-1)">◀ Prev</button>
+            <h3 id="calMonthTitle" style="font-size:15.5px; font-weight:700;">Month</h3>
+            <button class="btn-secondary" onclick="shiftMonth(1)">Next ▶</button>
+          </div>
+          <div class="cal-grid" id="calendarGrid"></div>
+        </div>
+
+        <div class="glass-card" style="margin-top:14px; padding:16px 18px;">
+          <h4 style="margin-bottom:8px; color:var(--gold-light); font-size:14px;">✦ Calendar Notes</h4>
+          <p style="font-size:12.5px; color:var(--text-muted); line-height:1.7;">
+            • Fridays (Jumu'ah) are highlighted in royal gold.<br>
+            • Today's date is highlighted in emerald green.<br>
+            • Hijri dates follow standard crescent sighting adjustments.
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <!-- FLOATING BOTTOM NAVIGATION -->
+    <nav class="bottom-nav" id="bottomNav" style="display:none;">
+      <button class="nav-btn active" onclick="switchTab('prayer', this)">
+        <span class="icon">🕌</span>
+        <span>Prayers</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('clock', this)">
+        <span class="icon">⏰</span>
+        <span>Clock</span>
+      </button>
+      <button class="nav-btn" onclick="switchTab('calendar', this)">
+        <span class="icon">📅</span>
+        <span>Calendar</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const FIREBASE_DB_URL = "https://free-4695f-default-rtdb.firebaseio.com";
+    const SESSION_STORAGE_KEY = "noor_verified_session_en_v1";
+
+    const CITY_OFFSETS = {
+      Sylhet: -6,
+      Dhaka: 0,
+      Chattogram: -5,
+      Rajshahi: 6,
+      Khulna: 4
+    };
+
+    const BASE_PRAYERS = [
+      { key: "Fajr", label: "Fajr", icon: "🌄", time: "04:52" },
+      { key: "Dhuhr", label: "Dhuhr", icon: "☀️", time: "11:52" },
+      { key: "Asr", label: "Asr", icon: "🌤️", time: "15:48" },
+      { key: "Maghrib", label: "Maghrib", icon: "🌇", time: "17:12" },
+      { key: "Isha", label: "Isha", icon: "🌙", time: "18:32" }
+    ];
+
+    let selectedCity = "Sylhet";
+    let calDate = new Date();
+
+    function openVerifyForm() {
+      document.getElementById("introBox").style.display = "none";
+      const vb = document.getElementById("verifyBox");
+      vb.style.display = "block";
+      vb.classList.add("animate-in");
+    }
+
+    function backToIntro() {
+      document.getElementById("verifyBox").style.display = "none";
+      const ib = document.getElementById("introBox");
+      ib.style.display = "block";
+      ib.classList.add("animate-in");
+      document.getElementById("gateStatus").className = "status-msg";
+    }
+
+    function showGateStatus(msg, type = "error") {
+      const el = document.getElementById("gateStatus");
+      el.innerHTML = (type === "error" ? "⚠️ " : "✅ ") + msg;
+      el.className = "status-msg " + type;
+    }
+
+    function setVerifyBtnLoading(loading) {
+      const btn = document.getElementById("verifyBtn");
+      btn.disabled = loading;
+      btn.innerHTML = loading
+        ? `<div class="spinner"></div><span>Verifying Access Key...</span>`
+        : `<span>Verify &amp; Enter App</span>`;
+    }
+
+    async function verifyAndEnter() {
+      const name = document.getElementById("userName").value.trim();
+      const school = document.getElementById("userSchool").value.trim();
+      const identity = document.getElementById("userIdentity").value.trim();
+      const keyCode = document.getElementById("accessKeyInput").value.trim().toUpperCase();
+
+      if (!name || !school || !identity || !keyCode) {
+        showGateStatus("Please fill in your Full Name, School, Identity, and Access Key.");
+        return;
+      }
+
+      document.getElementById("gateStatus").className = "status-msg";
+      setVerifyBtnLoading(true);
+
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/access_keys/${encodeURIComponent(keyCode)}.json`);
+        if (!res.ok) throw new Error("Network error");
+        const keyData = await res.json();
+
+        if (!keyData || keyData.active !== true) {
+          showGateStatus("Invalid or inactive Access Key. Please contact the administrator.");
+          setVerifyBtnLoading(false);
+          return;
+        }
+
+        if (keyData.boundUser && keyData.boundUser.identity && keyData.boundUser.identity !== identity) {
+          showGateStatus("This Access Key is already bound to another user identity.");
+          setVerifyBtnLoading(false);
+          return;
+        }
+
+        const userRecord = {
+          name,
+          school,
+          identity,
+          keyCode,
+          verifiedAt: new Date().toISOString()
+        };
+
+        await fetch(`${FIREBASE_DB_URL}/verified_users.json`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(userRecord)
+        });
+
+        if (!keyData.boundUser) {
+          await fetch(`${FIREBASE_DB_URL}/access_keys/${encodeURIComponent(keyCode)}/boundUser.json`, {
+            method: "PUT",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name, school, identity })
+          });
+        }
+
+        localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(userRecord));
+        showGateStatus("Access Granted! Welcome to Noor Premium.", "success");
+
+        setTimeout(() => {
+          launchMainApp(userRecord);
+        }, 700);
+      } catch (err) {
+        showGateStatus("Could not connect to Firebase. Check your internet connection or database rules.");
+        setVerifyBtnLoading(false);
+      }
+    }
+
+    function launchMainApp(user) {
+      document.getElementById("gateScreen").style.display = "none";
+      const main = document.getElementById("mainApp");
+      main.style.display = "block";
+      main.classList.add("animate-in");
+      document.getElementById("bottomNav").style.display = "grid";
+
+      document.getElementById("displayUserName").textContent = user.name;
+      document.getElementById("userAvatar").textContent = (user.name || "M").charAt(0).toUpperCase();
+      document.getElementById("displaySchoolName").textContent = user.school;
+      document.getElementById("activeKeyStat").textContent = user.keyCode;
+
+      updateHijriDisplay();
+      loadAdminNotice();
+      renderPrayerTimes();
+      renderCalendar();
+      startClocks();
+    }
+
+    function updateHijriDisplay() {
+      try {
+        const hijriFmt = new Intl.DateTimeFormat("en-TN-u-ca-islamic-umalqura", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(new Date());
+        document.getElementById("hijriBadge").textContent = "🌙 " + hijriFmt;
+        document.getElementById("fullHijriDate").textContent = hijriFmt;
+      } catch (_) {
+        document.getElementById("hijriBadge").textContent = "🌙 Islamic Calendar";
+      }
+    }
+
+    async function loadAdminNotice() {
+      try {
+        const res = await fetch(`${FIREBASE_DB_URL}/app_settings/notice.json`);
+        const notice = await res.json();
+        const banner = document.getElementById("adminNoticeBanner");
+        if (notice && String(notice).trim()) {
+          banner.style.display = "block";
+          banner.textContent = "📢 Admin Notice: " + String(notice).trim();
+        } else {
+          banner.style.display = "none";
+        }
+      } catch (_) {}
+    }
+
+    function logoutUser() {
+      localStorage.removeItem(SESSION_STORAGE_KEY);
+      location.reload();
+    }
+
+    function switchTab(tabName, btnEl) {
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active"));
+      document.getElementById("tab-" + tabName).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+      if (btnEl) btnEl.classList.add("active");
+    }
+
+    function changeCity() {
+      selectedCity = document.getElementById("citySelect").value;
+      renderPrayerTimes();
+    }
+
+    function addMinutes(hhmm, deltaMin) {
+      const [h, m] = hhmm.split(":").map(Number);
+      let total = h * 60 + m + deltaMin;
+      total = ((total % 1440) + 1440) % 1440;
+      const nh = Math.floor(total / 60);
+      const nm = total % 60;
+      return `${String(nh).padStart(2, "0")}:${String(nm).padStart(2, "0")}`;
+    }
+
+    function format12Hour(hhmm) {
+      let [h, m] = hhmm.split(":").map(Number);
+      const period = h >= 12 ? "PM" : "AM";
+      h = h % 12 || 12;
+      return `${h}:${String(m).padStart(2, "0")} ${period}`;
+    }
+
+    function getAdjustedPrayers() {
+      const offset = CITY_OFFSETS[selectedCity] || 0;
+      return BASE_PRAYERS.map(p => ({
+        ...p,
+        adj24: addMinutes(p.time, offset),
+        display12: format12Hour(addMinutes(p.time, offset))
+      }));
+    }
+
+    function renderPrayerTimes() {
+      const listEl = document.getElementById("prayerList");
+      const prayers = getAdjustedPrayers();
+      const now = new Date();
+      document.getElementById("todayDateText").textContent = now.toLocaleDateString("en-US", {
+        weekday: "short",
+        month: "short",
+        day: "numeric"
+      });
+
+      const fajr24 = prayers[0].adj24;
+      const maghrib24 = prayers[3].adj24;
+      document.getElementById("sehriTime").textContent = format12Hour(addMinutes(fajr24, -6));
+      document.getElementById("iftarTime").textContent = format12Hour(addMinutes(maghrib24, 2));
+
+      listEl.innerHTML = "";
+      prayers.forEach(p => {
+        const div = document.createElement("div");
+        div.className = "prayer-item";
+        div.id = "waqt-row-" + p.key;
+        div.innerHTML = `
+          <div class="prayer-left">
+            <div class="prayer-icon">${p.icon}</div>
+            <div>
+              <span class="prayer-name">${p.label}</span>
+              <span class="up-next-tag">Up Next</span>
+            </div>
+          </div>
+          <span class="prayer-time">${p.display12}</span>
+        `;
+        listEl.appendChild(div);
+      });
+    }
+
+    function startClocks() {
+      const CIRCUMFERENCE = 2 * Math.PI * 92; // ~578.05
+
+      function tick() {
+        const now = new Date();
+        const h24 = now.getHours();
+        const min = now.getMinutes();
+        const sec = now.getSeconds();
+        const m = String(min).padStart(2, "0");
+        const s = String(sec).padStart(2, "0");
+        const ampm = h24 >= 12 ? "PM" : "AM";
+        const h12 = String(h24 % 12 || 12).padStart(2, "0");
+
+        document.getElementById("liveClock").textContent = `${h12}:${m}:${s}`;
+        document.getElementById("liveAmPm").textContent = ampm;
+        document.getElementById("fullGregorianDate").textContent = now.toLocaleDateString("en-US", {
+          weekday: "long",
+          year: "numeric",
+          month: "long",
+          day: "numeric"
+        });
+
+        // Update SVG seconds ring
+        const ringEl = document.getElementById("secondsRing");
+        if (ringEl) {
+          const offset = CIRCUMFERENCE - (sec / 60) * CIRCUMFERENCE;
+          ringEl.style.strokeDasharray = CIRCUMFERENCE;
+          ringEl.style.strokeDashoffset = offset;
+        }
+
+        const prayers = getAdjustedPrayers();
+        const nowSec = h24 * 3600 + min * 60 + sec;
+        let nextPrayer = null;
+        let prevSec = 0;
+        let targetSec = null;
+
+        for (let i = 0; i < prayers.length; i++) {
+          const [ph, pm] = prayers[i].adj24.split(":").map(Number);
+          const pSec = ph * 3600 + pm * 60;
+          if (pSec > nowSec) {
+            nextPrayer = prayers[i];
+            targetSec = pSec;
+            if (i > 0) {
+              const [pvh, pvm] = prayers[i - 1].adj24.split(":").map(Number);
+              prevSec = pvh * 3600 + pvm * 60;
+            } else {
+              const [ish, ism] = prayers[prayers.length - 1].adj24.split(":").map(Number);
+              prevSec = ish * 3600 + ism * 60 - 86400;
+            }
+            break;
+          }
+        }
+
+        if (!nextPrayer) {
+          nextPrayer = prayers[0];
+          const [ph, pm] = nextPrayer.adj24.split(":").map(Number);
+          targetSec = ph * 3600 + pm * 60 + 86400;
+          const [ish, ism] = prayers[prayers.length - 1].adj24.split(":").map(Number);
+          prevSec = ish * 3600 + ism * 60;
+        }
+
+        const totalSpan = Math.max(1, targetSec - prevSec);
+        const elapsed = Math.max(0, nowSec - prevSec);
+        const pct = Math.min(100, Math.max(5, (elapsed / totalSpan) * 100));
+        document.getElementById("waqtProgress").style.width = pct.toFixed(1) + "%";
+
+        const diff = Math.max(0, targetSec - nowSec);
+        const remH = String(Math.floor(diff / 3600)).padStart(2, "0");
+        const remM = String(Math.floor((diff % 3600) / 60)).padStart(2, "0");
+        const remS = String(diff % 60).padStart(2, "0");
+
+        document.getElementById("nextWaqtName").textContent = `${nextPrayer.label} • ${nextPrayer.display12}`;
+        document.getElementById("waqtCountdown").textContent = `${remH}:${remM}:${remS}`;
+        document.getElementById("currentWaqtStat").textContent = nextPrayer.label;
+
+        document.querySelectorAll(".prayer-item").forEach(el => el.classList.remove("active-waqt"));
+        const activeRow = document.getElementById("waqt-row-" + nextPrayer.key);
+        if (activeRow) activeRow.classList.add("active-waqt");
+      }
+
+      tick();
+      setInterval(tick, 1000);
+    }
+
+    function shiftMonth(delta) {
+      calDate.setMonth(calDate.getMonth() + delta);
+      renderCalendar();
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("calendarGrid");
+      const titleEl = document.getElementById("calMonthTitle");
+      const year = calDate.getFullYear();
+      const month = calDate.getMonth();
+      const today = new Date();
+
+      titleEl.textContent = calDate.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      grid.innerHTML = dayNames.map(d => `<div class="cal-day-name">${d}</div>`).join("");
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        grid.innerHTML += `<div></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(year, month, d);
+        const isToday =
+          d === today.getDate() &&
+          month === today.getMonth() &&
+          year === today.getFullYear();
+        const isFriday = cellDate.getDay() === 5;
+
+        let cls = "cal-cell";
+        if (isToday) cls += " today";
+        else if (isFriday) cls += " friday";
+
+        grid.innerHTML += `<div class="${cls}">${d}</div>`;
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", async () => {
+      const raw = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (raw) {
+        try {
+          const saved = JSON.parse(raw);
+          const res = await fetch(`${FIREBASE_DB_URL}/access_keys/${encodeURIComponent(saved.keyCode)}.json`);
+          const data = await res.json();
+          if (data && data.active === true) {
+            launchMainApp(saved);
+          } else {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+          }
+        } catch (_) {}
+      }
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "NAMAJ YR",
+  "description": "NAMAJ YR — Islamic companion Android app featuring accurate prayer timings, live clock, Hijri calendar, and verified member access.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

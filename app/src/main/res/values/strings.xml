@@ -1,0 +1,26 @@
+<resources>
+    <string name="app_name">NAMAJ YR</string>
+
+    <!-- Actions & navigation -->
+    <string name="cancel">Cancel</string>
+    <string name="ok">OK</string>
+    <string name="retry">Retry</string>
+    <string name="home">Home</string>
+    <string name="press_back_again_to_exit">Press back again to exit</string>
+
+    <!-- Error & offline states -->
+    <string name="offline_banner_message">Offline mode — prayer clock and calendar remain available.</string>
+    <string name="page_error_title">Unable to load page</string>
+    <string name="page_error_offline_message">An internet connection is required for this page. You can retry or return home.</string>
+    <string name="page_error_generic_message">Something went wrong while loading this page (%1$s).</string>
+
+    <!-- JavaScript dialog fallback titles -->
+    <string name="js_alert_title">NAMAJ YR</string>
+    <string name="js_confirm_title">Confirm</string>
+    <string name="js_prompt_title">Input Required</string>
+
+    <!-- Accessibility descriptions -->
+    <string name="cd_loading_progress">Page loading progress</string>
+    <string name="cd_offline_icon">Offline indicator</string>
+    <string name="cd_error_icon">Page load error</string>
+</resources>
